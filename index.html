@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN - Conectando el mundo de forma segura | UNA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --una-red: #cd1719;
+            --una-red-light: #e63946;
+            --una-red-dark: #a01315;
+            --vpn-blue: #2563eb;
+            --vpn-green: #10b981;
+            --vpn-purple: #8b5cf6;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(205, 23, 25, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--una-red);
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--una-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--una-red) 0%, var(--una-red-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--una-red);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--una-red);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--una-red);
+            border-radius: 2px;
+        }
+
+        /* IP Check Section */
+        .ip-check-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .ip-display {
+            background: linear-gradient(135deg, var(--vpn-blue), var(--vpn-purple));
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .ip-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .ip-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .ip-info-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .vpn-toggle {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .toggle-button {
+            background: var(--una-red);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(205, 23, 25, 0.3);
+        }
+
+        .toggle-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(205, 23, 25, 0.4);
+        }
+
+        .toggle-button.active {
+            background: var(--vpn-green);
+        }
+
+        /* VPN Explanation */
+        .vpn-explanation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .vpn-visual {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .tunnel-animation {
+            background: linear-gradient(135deg, var(--vpn-blue), var(--vpn-purple));
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tunnel-animation::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.1) 0px,
+                rgba(255,255,255,0.1) 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            animation: tunnel 2s linear infinite;
+        }
+
+        .device-icon {
+            font-size: 3rem;
+            margin: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .vpn-text {
+            padding: 2rem;
+        }
+
+        .vpn-text h3 {
+            color: var(--una-red);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .vpn-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .feature-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--vpn-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* VPN Types Grid */
+        .vpn-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vpn-type-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--una-red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vpn-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--vpn-blue), var(--vpn-purple));
+            transition: height 0.3s ease;
+        }
+
+        .vpn-type-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+
+        .vpn-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .type-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--vpn-blue), var(--vpn-purple));
+            color: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .vpn-type-card h3 {
+            color: var(--una-red);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vpn-type-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Protocols Section */
+        .protocols-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .protocol-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .protocol-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .protocol-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--una-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .protocol-name {
+            color: var(--una-red);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .protocol-speed {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Comparison Section */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.without-vpn {
+            border-top: 5px solid #ef4444;
+        }
+
+        .comparison-card.with-vpn {
+            border-top: 5px solid var(--vpn-green);
+        }
+
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-card.without-vpn .comparison-icon {
+            color: #ef4444;
+        }
+
+        .comparison-card.with-vpn .comparison-icon {
+            color: var(--vpn-green);
+        }
+
+        .comparison-list {
+            list-style: none;
+        }
+
+        .comparison-list li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .comparison-list li::before {
+            position: absolute;
+            left: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .comparison-card.without-vpn .comparison-list li::before {
+            content: '✗';
+            color: #ef4444;
+        }
+
+        .comparison-card.with-vpn .comparison-list li::before {
+            content: '✓';
+            color: var(--vpn-green);
+        }
+
+        /* Ethics Section */
+        .ethics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .ethics-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .ethics-card.ethical {
+            border-left: 5px solid var(--vpn-green);
+        }
+
+        .ethics-card.unethical {
+            border-left: 5px solid #ef4444;
+        }
+
+        .ethics-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .ethics-card.ethical .ethics-icon {
+            color: var(--vpn-green);
+        }
+
+        .ethics-card.unethical .ethics-icon {
+            color: #ef4444;
+        }
+
+        .ethics-card h3 {
+            color: var(--una-red);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .ethics-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ethics-card ul li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .ethics-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .ethics-card.ethical ul li::before {
+            color: var(--vpn-green);
+        }
+
+        .ethics-card.unethical ul li::before {
+            color: #ef4444;
+        }
+
+        /* Discussion Section */
+        .discussion-box {
+            background: linear-gradient(135deg, var(--una-red), var(--una-red-dark));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: 0 20px 60px rgba(205, 23, 25, 0.3);
+        }
+
+        .discussion-box h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .discussion-questions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .question-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes tunnel {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(40px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .vpn-explanation,
+            .comparison-container,
+            .ethics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .ip-check-container {
+                padding: 2rem;
+            }
+
+            .ip-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .status-badge.disconnected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-badge.connected {
+            background: #d1fae5;
+            color: #059669;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>VPN Educativo | UNA</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#descubre">Descubre</a></li>
+                    <li><a href="#que-es">¿Qué es?</a></li>
+                    <li><a href="#tipos">Tipos</a></li>
+                    <li><a href="#protocolos">Protocolos</a></li>
+                    <li><a href="#comparacion">Comparación</a></li>
+                    <li><a href="#etica">Ética</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Redes Privadas Virtuales (VPN)</h1>
+            <p class="subtitle">Conectando el mundo de forma segura</p>
+            <div style="background: rgba(255,255,255,0.15); padding: 0.8rem 2rem; border-radius: 10px; margin: 1rem auto; backdrop-filter: blur(10px); max-width: 400px; border: 1px solid rgba(255,255,255,0.3);">
+                <p style="font-size: 1rem; margin: 0; font-weight: 500;">
+                    <i class="fas fa-user-tie"></i> Ing. Jeffry Carballo Vargas, Mag.
+                </p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 1rem 2rem; border-radius: 15px; margin: 2rem auto; backdrop-filter: blur(10px); max-width: 600px;">
+                <p style="font-size: 1.2rem; margin: 0;">Descubra cómo proteger la identidad digital y navegar de forma privada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IP Discovery Section -->
+    <section id="descubre" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">¿Qué esconden los datos?</h2>
+            <p class="section-subtitle fade-in">Descubra qué información se revela al navegar por internet</p>
+            
+            <div class="ip-check-container fade-in">
+                <div class="ip-display" id="ipDisplay">
+                    <h3>Dirección IP Actual</h3>
+                    <div class="ip-value" id="ipValue">192.168.1.100</div>
+                    <div class="status-badge disconnected" id="statusBadge">
+                        <i class="fas fa-globe"></i> Sin Protección VPN
+                    </div>
+                    <div class="ip-info">
+                        <div class="ip-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div><strong>País:</strong></div>
+                            <div id="country">Costa Rica</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <i class="fas fa-city"></i>
+                            <div><strong>Ciudad:</strong></div>
+                            <div id="city">San José</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <i class="fas fa-network-wired"></i>
+                            <div><strong>ISP:</strong></div>
+                            <div id="isp">Proveedor Local</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vpn-toggle">
+                    <button class="toggle-button" id="vpnToggle" onclick="toggleVPN()">
+                        <i class="fas fa-power-off"></i> Activar VPN
+                    </button>
+                </div>
+
+                <div class="discussion-box">
+                    <h3><i class="fas fa-comments"></i> Preguntas para Reflexionar</h3>
+                    <div class="discussion-questions">
+                        <div class="question-card">
+                            <div class="question-icon">🤔</div>
+                            <strong>¿Por qué cambió la ubicación?</strong>
+                            <p style="margin-top: 0.5rem; opacity: 0.9;">La VPN redirige la conexión a través de servidores en otras ubicaciones.</p>
+                        </div>
+                        <div class="question-card">
+                            <div class="question-icon">🔒</div>
+                            <strong>¿Qué implicaciones tiene para la privacidad?</strong>
+                            <p style="margin-top: 0.5rem; opacity: 0.9;">Oculta la ubicación real y protege los datos de terceros.</p>
+                        </div>
+                        <div class="question-card">
+                            <div class="question-icon">⚖️</div>
+                            <strong>¿Cuándo es ético usar una VPN?</strong>
+                            <p style="margin-top: 0.5rem; opacity: 0.9;">Para proteger privacidad legítima, no para actividades ilegales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is VPN Section -->
+    <section id="que-es" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">¿Qué es una VPN?</h2>
+            <p class="section-subtitle fade-in">Un túnel cifrado que protege la identidad digital</p>
+            
+            <div class="vpn-explanation fade-in">
+                <div class="vpn-visual">
+                    <div class="tunnel-animation">
+                        <div class="device-icon">💻</div>
+                        <div style="font-size: 2rem; margin: 1rem 0;">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="device-icon">🔒</div>
+                        <div style="font-size: 2rem; margin: 1rem 0;">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="device-icon">🌐</div>
+                        <h4 style="margin-top: 2rem; position: relative; z-index: 2;">Túnel Cifrado</h4>
+                    </div>
+                </div>
+                
+                <div class="vpn-text">
+                    <h3>Virtual Private Network</h3>
+                    <p>Una <strong>Red Privada Virtual (VPN)</strong> es una tecnología que crea un túnel cifrado entre el dispositivo e internet, protegiendo los datos y ocultando la identidad digital.</p>
+                    
+                    <p>Funciona como un intermediario seguro que:</p>
+                    
+                    <ul class="feature-list">
+                        <li><strong>Cifra los datos</strong> para que nadie pueda interceptarlos</li>
+                        <li><strong>Oculta la dirección IP</strong> real y ubicación</li>
+                        <li><strong>Protege la privacidad</strong> de ISPs y terceros</li>
+                        <li><strong>Permite acceso seguro</strong> a redes remotas</li>
+                        <li><strong>Evita restricciones geográficas</strong> de contenido</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VPN Types Section -->
+    <section id="tipos" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Tipos de VPN</h2>
+            <p class="section-subtitle fade-in">Diferentes soluciones para diferentes necesidades</p>
+            
+            <div class="vpn-types-grid fade-in">
+                <div class="vpn-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Remote Access VPN</h3>
+                    <p><strong>Uso:</strong> Conexión individual a una red corporativa</p>
+                    <p style="margin-top: 1rem;">Permite a las personas usuarias remotas conectarse de forma segura a la red de su empresa desde cualquier ubicación. Ideal para teletrabajo y acceso móvil.</p>
+                    <p style="margin-top: 1rem; color: var(--vpn-blue); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Más común para personas usuarias finales
+                    </p>
+                </div>
+
+                <div class="vpn-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Site-to-Site VPN</h3>
+                    <p><strong>Uso:</strong> Conexión entre redes completas</p>
+                    <p style="margin-top: 1rem;">Conecta redes enteras entre sí, como oficinas de una empresa en diferentes ciudades. Crea una red unificada y segura entre múltiples ubicaciones.</p>
+                    <p style="margin-top: 1rem; color: var(--vpn-blue); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Ideal para empresas con múltiples sedes
+                    </p>
+                </div>
+
+                <div class="vpn-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>SSL VPN</h3>
+                    <p><strong>Uso:</strong> Acceso web seguro sin software adicional</p>
+                    <p style="margin-top: 1rem;">Utiliza el navegador web para crear conexiones seguras. No requiere instalación de software cliente, solo acceso a través de HTTPS.</p>
+                    <p style="margin-top: 1rem; color: var(--vpn-blue); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Fácil implementación y uso
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocols Section -->
+    <section id="protocolos" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Protocolos VPN</h2>
+            <p class="section-subtitle fade-in">Tecnologías que hacen posible la conexión segura</p>
+            
+            <div class="protocols-grid fade-in">
+                <div class="protocol-card">
+                    <div class="protocol-icon">PP</div>
+                    <div class="protocol-name">PPTP</div>
+                    <div class="protocol-speed" style="background: #fef3c7; color: #92400e;">
+                        <i class="fas fa-tachometer-alt"></i> Rápido
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Point-to-Point Tunneling Protocol. Rápido pero menos seguro. Obsoleto para uso moderno.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #dc2626;">
+                        <i class="fas fa-exclamation-triangle"></i> Seguridad débil
+                    </p>
+                </div>
+
+                <div class="protocol-card">
+                    <div class="protocol-icon">L2</div>
+                    <div class="protocol-name">L2TP/IPSec</div>
+                    <div class="protocol-speed" style="background: #dbeafe; color: #1e40af;">
+                        <i class="fas fa-tachometer-alt"></i> Moderado
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Layer 2 Tunneling Protocol con IPSec. Buena seguridad pero puede ser más lento.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--vpn-green);">
+                        <i class="fas fa-shield-alt"></i> Seguridad sólida
+                    </p>
+                </div>
+
+                <div class="protocol-card">
+                    <div class="protocol-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="protocol-name">OpenVPN</div>
+                    <div class="protocol-speed" style="background: #d1fae5; color: #065f46;">
+                        <i class="fas fa-tachometer-alt"></i> Configurable
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Código abierto, altamente seguro y configurable. Estándar de la industria.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--vpn-green);">
+                        <i class="fas fa-star"></i> Más recomendado
+                    </p>
+                </div>
+
+                <div class="protocol-card">
+                    <div class="protocol-icon">WG</div>
+                    <div class="protocol-name">WireGuard</div>
+                    <div class="protocol-speed" style="background: #e0e7ff; color: #3730a3;">
+                        <i class="fas fa-rocket"></i> Muy Rápido
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-light);">Protocolo moderno, rápido y eficiente. Código simple y auditable.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--vpn-purple);">
+                        <i class="fas fa-bolt"></i> Tecnología moderna
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparacion" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Comparación Práctica</h2>
+            <p class="section-subtitle fade-in">Conexión directa vs. Conexión con VPN</p>
+            
+            <div class="comparison-container fade-in">
+                <div class="comparison-card without-vpn">
+                    <div class="comparison-header">
+                        <div class="comparison-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 style="color: #dc2626; font-size: 1.8rem;">Sin VPN</h3>
+                    </div>
+                    <ul class="comparison-list">
+                        <li><strong>IP visible</strong> - La dirección real está expuesta</li>
+                        <li><strong>Ubicación rastreable</strong> - Los sitios web conocen la ubicación</li>
+                        <li><strong>Datos sin cifrar</strong> - El ISP puede ver la actividad</li>
+                        <li><strong>Vulnerable a ataques</strong> - Mayor riesgo en WiFi público</li>
+                        <li><strong>Restricciones geográficas</strong> - Contenido bloqueado por región</li>
+                        <li><strong>Mayor latencia en algunos casos</strong> - Rutas no optimizadas</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card with-vpn">
+                    <div class="comparison-header">
+                        <div class="comparison-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 style="color: var(--vpn-green); font-size: 1.8rem;">Con VPN</h3>
+                    </div>
+                    <ul class="comparison-list">
+                        <li><strong>IP oculta</strong> - Se usa la IP del servidor VPN</li>
+                        <li><strong>Ubicación privada</strong> - Se aparece en otra ubicación</li>
+                        <li><strong>Datos cifrados</strong> - Túnel seguro end-to-end</li>
+                        <li><strong>Protección mejorada</strong> - Seguro en redes públicas</li>
+                        <li><strong>Acceso sin restricciones</strong> - Evita bloqueos geográficos</li>
+                        <li><strong>Privacidad garantizada</strong> - El ISP no ve la actividad</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--una-red); margin-bottom: 1rem;">
+                    <i class="fas fa-info-circle"></i> Consideraciones de Rendimiento
+                </h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                    Una VPN puede añadir <strong>latencia adicional</strong> (5-50ms típicamente) debido al cifrado y la ruta a través del servidor VPN. Sin embargo, en algunos casos puede <strong>mejorar la velocidad</strong> al evitar throttling del ISP o usar rutas más eficientes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethics Section -->
+    <section id="etica" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Consideraciones Éticas</h2>
+            <p class="section-subtitle fade-in">¿Cuándo es apropiado usar una VPN?</p>
+            
+            <div class="ethics-grid fade-in">
+                <div class="ethics-card ethical">
+                    <div class="ethics-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Usos Éticos y Legítimos</h3>
+                    <ul>
+                        <li><strong>Proteger privacidad personal</strong> en redes públicas</li>
+                        <li><strong>Trabajo remoto seguro</strong> - Acceso a recursos corporativos</li>
+                        <li><strong>Evitar censura</strong> en países con restricciones</li>
+                        <li><strong>Proteger datos sensibles</strong> - Información médica, financiera</li>
+                        <li><strong>Investigación académica</strong> - Acceso a recursos internacionales</li>
+                        <li><strong>Periodismo</strong> - Protección de fuentes y comunicaciones</li>
+                        <li><strong>Evitar discriminación de precios</strong> basada en ubicación</li>
+                    </ul>
+                </div>
+
+                <div class="ethics-card unethical">
+                    <div class="ethics-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>Usos Inapropiados o Ilegales</h3>
+                    <ul>
+                        <li><strong>Actividades ilegales</strong> - La VPN no legaliza actos criminales</li>
+                        <li><strong>Piratería de contenido</strong> - Violación de derechos de autor</li>
+                        <li><strong>Fraude o estafas</strong> - Ocultar identidad para engañar</li>
+                        <li><strong>Acoso o ciberacoso</strong> - Anonimato para dañar a otras personas</li>
+                        <li><strong>Evasión de términos de servicio</strong> - Violar acuerdos legales</li>
+                        <li><strong>Acceso no autorizado</strong> - Hackeo o intrusión en sistemas</li>
+                        <li><strong>Distribución de malware</strong> - Ocultar origen de ataques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="discussion-box" style="margin-top: 3rem;">
+                <h3><i class="fas fa-balance-scale"></i> Principios Éticos Fundamentales</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                        <h4 style="margin-bottom: 0.5rem;">Propósito Legítimo</h4>
+                        <p style="opacity: 0.9;">Use VPN para proteger, no para ocultar actividades ilegales</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚖️</div>
+                        <h4 style="margin-bottom: 0.5rem;">Responsabilidad</h4>
+                        <p style="opacity: 0.9;">El anonimato no elimina la responsabilidad legal y ética</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+                        <h4 style="margin-bottom: 0.5rem;">Respeto</h4>
+                        <p style="opacity: 0.9;">Respete las leyes locales y los derechos de otras personas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // VPN Toggle Functionality
+        let vpnActive = false;
+
+        function toggleVPN() {
+            const button = document.getElementById('vpnToggle');
+            const ipValue = document.getElementById('ipValue');
+            const country = document.getElementById('country');
+            const city = document.getElementById('city');
+            const isp = document.getElementById('isp');
+            const statusBadge = document.getElementById('statusBadge');
+            const ipDisplay = document.getElementById('ipDisplay');
+
+            vpnActive = !vpnActive;
+
+            if (vpnActive) {
+                // Simulate VPN connection
+                button.classList.add('active');
+                button.innerHTML = '<i class="fas fa-power-off"></i> Desactivar VPN';
+                
+                // Change IP and location
+                ipValue.textContent = '185.220.101.45';
+                country.textContent = 'Alemania';
+                city.textContent = 'Frankfurt';
+                isp.textContent = 'VPN Server Provider';
+                
+                statusBadge.className = 'status-badge connected';
+                statusBadge.innerHTML = '<i class="fas fa-shield-alt"></i> Protegido con VPN';
+                
+                ipDisplay.style.background = 'linear-gradient(135deg, var(--vpn-green), var(--vpn-blue))';
+                
+                // Animation
+                ipDisplay.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    ipDisplay.style.transform = 'scale(1)';
+                }, 200);
+            } else {
+                // Simulate VPN disconnection
+                button.classList.remove('active');
+                button.innerHTML = '<i class="fas fa-power-off"></i> Activar VPN';
+                
+                // Restore original IP and location
+                ipValue.textContent = '192.168.1.100';
+                country.textContent = 'Costa Rica';
+                city.textContent = 'San José';
+                isp.textContent = 'Proveedor Local';
+                
+                statusBadge.className = 'status-badge disconnected';
+                statusBadge.innerHTML = '<i class="fas fa-globe"></i> Sin Protección VPN';
+                
+                ipDisplay.style.background = 'linear-gradient(135deg, var(--vpn-blue), var(--vpn-purple))';
+                
+                // Animation
+                ipDisplay.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    ipDisplay.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Add transition to ip display
+        document.getElementById('ipDisplay').style.transition = 'all 0.3s ease';
+    </script>
+</body>
+</html>
